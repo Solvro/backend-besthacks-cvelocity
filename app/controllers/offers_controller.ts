@@ -45,12 +45,13 @@ export default class OffersController {
 
     // Fetch all offers and preload associated tags, excluding already swiped offers
     const offers = await Offer.query()
-      .whereHas('tags', (query) => {
-        query.whereIn('tags.tag', cvTags) // Match offers based on CV tags
-      })
-      .whereNotIn('tags', swipedOffers.values) // Exclude offers that have already been swiped on
-      .preload('tags') // Preload offer tags for detailed info
-      .exec()
+    return offers
+      // .whereHas('tags', (query) => {
+      //   query.whereIn('tags.tag', cvTags) // Match offers based on CV tags
+      // })
+      // .whereNotIn('tags', swipedOffers.values) // Exclude offers that have already been swiped on
+      // .preload('tags') // Preload offer tags for detailed info
+      // .exec()
 
     // Filter offers based on proximity using Turf.js
     return offers.filter((offer) => {
