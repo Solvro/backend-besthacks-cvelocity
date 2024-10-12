@@ -3,7 +3,7 @@ import AutoSwagger from 'adonis-autoswagger'
 import swagger from '#config/swagger'
 import { middleware } from '#start/kernel'
 
-const AuthController = () => import('#controllers/auth_controller')
+import AuthController from '#controllers/auth_controller'
 const UsersController = () => import('#controllers/users_controller')
 const CvsController = () => import('#controllers/cvs_controller')
 const OffersController = () => import('#controllers/offers_controller')
@@ -13,6 +13,17 @@ const ChatsController = () => import('#controllers/chats_controller')
 const CompanyProfileController = () => import('#controllers/company_profiles_controller')
 const MessageController = () => import('#controllers/messages_controller')
 const SwipesController = () => import('#controllers/swipes_controller')
+
+router.get('/swagger', async () => {
+  return AutoSwagger.default.docs(router.toJSON(), swagger)
+})
+
+router.get('/docs', async () => {
+  return AutoSwagger.default.ui('/swagger', swagger)
+})
+
+router.post('/auth/token', new AuthController().generateToken).prefix('/api/v1')
+router.post('/auth/register', new AuthController().register).prefix('/api/v1')
 
 router
   .group(() => {
@@ -28,13 +39,3 @@ router
   })
   .use(middleware.auth({ guards: ['api'] }))
   .prefix('/api/v1')
-
-router.post('/auth/token', new AuthController().generateToken).prefix('/api/v1')
-
-router.get('/swagger', async () => {
-  return AutoSwagger.default.docs(router.toJSON(), swagger)
-})
-
-router.get('/docs', async () => {
-  return AutoSwagger.default.ui('/swagger', swagger)
-})

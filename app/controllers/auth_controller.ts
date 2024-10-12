@@ -16,4 +16,34 @@ export default class AuthController {
       value: token.value!.release(),
     }
   }
+
+  public async register({ request, response }: HttpContext) {
+    const { email, password, passwordConfirmation } = request.only([
+      'email',
+      'password',
+      'passwordConfirmation',
+    ])
+
+    // Basic validation: check if passwords match
+    if (password !== passwordConfirmation) {
+      return response.badRequest({ error: 'Passwords do not match' })
+    }
+
+    // Check if email is already taken
+    const existingUser = await User.findBy('email', email)
+    if (existingUser) {
+      return response.badRequest({ error: 'Email already in use' })
+    }
+
+    // Create the new user
+    const newUser = await User.create({ email, password })
+
+    // Generate a token for the newly registered user
+    const token = await User.accessTokens.create(newUser)
+
+    return {
+      type: 'bearer',
+      value: token.value!.release(),
+    }
+  }
 }
