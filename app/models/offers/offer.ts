@@ -38,8 +38,8 @@ export default class Offer extends BaseModel {
 
   @column()
   declare coordinates: {
-    latitude: number
-    longitude: number
+    latitude: string
+    longitude: string
   }
 
   @column()

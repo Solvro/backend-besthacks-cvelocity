@@ -1,6 +1,7 @@
-import { HttpContext } from '@adonisjs/core/http'
+import {HttpContext} from '@adonisjs/core/http'
 import Offer from '#models/offers/offer'
 import Cv from '#models/offers/cv'
+import {distance, point} from '@turf/turf'
 
 export default class OffersController {
   async index({}: HttpContext) {
@@ -15,26 +16,47 @@ export default class OffersController {
     return await Offer.create(request.body())
   }
 
-  async explore({ auth }: HttpContext) {
-    // Assuming the user is authenticated
+  async explore({ request, auth }: HttpContext) {
     const user = auth.user!
 
+    // Get latitude, longitude, and range from request params
+    const { latitude, longitude } = request.only(['latitude', 'longitude'])
+
+    // Ensure that all necessary params are provided
+    if (!latitude || !longitude) {
+      return { error: 'Latitude and longitude are required' }
+    }
+
     // Find the user's CV (assuming each user has one CV)
-    const cv = await Cv.query().where('user_id', user.id).preload('tags').firstOrFail()
+    const cv = await Cv.query()
+      .where('user_id', user.id)
+      .preload('tags') // Preload tags associated with the user's CV
+      .firstOrFail()
 
     // Extract the tags associated with the user's CV
     const cvTags = cv.tags.map((tag) => tag.tag)
 
-    // Find offers with matching tags (assuming many-to-many relationship between Offer and Tag)
+    // Fetch all offers and preload associated tags
     const offers = await Offer.query()
       .whereHas('tags', (query) => {
         query.whereIn('tags.id', cvTags) // Match offers based on CV tags
       })
-      // Optional: Add any neighborhood filtering logic here (e.g., location-based filtering)
-      // .where('location', 'nearby', user.location)
-      .preload('tags') // preload offer tags for detailed info
+      .preload('tags') // Preload offer tags for detailed info
       .exec()
 
-    return offers
+    // Filter offers based on proximity using Turf.js
+    return offers.filter((offer) => {
+      // Offer coordinates (longitude, latitude)
+      const offerCoordinates = offer.coordinates
+
+      // Calculate the distance using Turf.js (in kilometers)
+      const from = point([parseFloat(longitude), parseFloat(latitude)]) // User location
+      const to = point([parseFloat(offerCoordinates.longitude), parseFloat(offerCoordinates.latitude)]) // Offer location
+
+      const dist = distance(from, to, {units: 'kilometers'})
+
+      // Return true if offer is within the range
+      return dist <= cv.searchRange
+    })
   }
 }
