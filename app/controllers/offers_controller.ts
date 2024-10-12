@@ -48,7 +48,7 @@ export default class OffersController {
       .whereHas('tags', (query) => {
         query.whereIn('tags.tag', cvTags) // Match offers based on CV tags
       })
-      .whereNotIn('id', swipedOffers.values) // Exclude offers that have already been swiped on
+      .whereNotIn('tags', swipedOffers.values) // Exclude offers that have already been swiped on
       .preload('tags') // Preload offer tags for detailed info
       .exec()
 
