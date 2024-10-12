@@ -20,10 +20,12 @@ export default class AuthController {
   }
 
   public async register({ request, response }: HttpContext) {
-    const { email, password, passwordConfirmation } = request.only([
+    const { email, password, passwordConfirmation, fullName, isCompany } = request.only([
       'email',
       'password',
       'passwordConfirmation',
+      'fullName',
+      'isCompany',
     ])
 
     // Basic validation: check if passwords match
@@ -38,7 +40,7 @@ export default class AuthController {
     }
 
     // Create the new user
-    const newUser = await User.create({ email, password })
+    const newUser = await User.create({ email, password, fullName, isCompany })
 
     // Generate a token for the newly registered user
     const token = await User.accessTokens.create(newUser)
