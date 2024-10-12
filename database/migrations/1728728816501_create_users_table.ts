@@ -9,6 +9,7 @@ export default class extends BaseSchema {
       table.text('full_name').nullable()
       table.text('email').notNullable().unique()
       table.text('password').notNullable()
+      table.boolean('is_company').nullable()
 
       table.timestamp('created_at', { useTz: true }).defaultTo(this.now())
       table.timestamp('updated_at', { useTz: true }).defaultTo(this.now())

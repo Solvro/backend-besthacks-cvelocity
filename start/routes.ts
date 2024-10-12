@@ -36,6 +36,8 @@ router
     router.resource('company_profiles', CompanyProfileController).only(['index', 'store', 'show'])
     router.resource('messages', MessageController).only(['index', 'store', 'show'])
     router.resource('swipes', SwipesController).only(['index', 'store', 'show'])
+
+    router.get('/offers/explore', [OffersController, 'explore'])
   })
   .use(middleware.auth({ guards: ['api'] }))
   .prefix('/api/v1')
