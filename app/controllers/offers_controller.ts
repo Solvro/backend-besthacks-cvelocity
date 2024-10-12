@@ -2,6 +2,7 @@ import { HttpContext } from '@adonisjs/core/http'
 import Offer from '#models/offers/offer'
 import Cv from '#models/offers/cv'
 import { distance, point } from '@turf/turf'
+import Swipe from "#models/swipe";
 
 export default class OffersController {
   async index({}: HttpContext) {
@@ -36,11 +37,18 @@ export default class OffersController {
     // Extract the tags associated with the user's CV
     const cvTags = cv.tags.map((tag) => tag.tag)
 
-    // Fetch all offers and preload associated tags
+     // Fetch swipes by the user (job seeker) to exclude already swiped offers
+    const swipedOffers = await Swipe.query()
+      .where('job_seeker_id', user.id)
+      .select('offer_id') // Select the 'offer_id' column
+      .then((swipes) => swipes.map((swipe) => swipe.offer)) // Map to extract offer_ids
+
+    // Fetch all offers and preload associated tags, excluding already swiped offers
     const offers = await Offer.query()
       .whereHas('tags', (query) => {
         query.whereIn('tags.id', cvTags) // Match offers based on CV tags
       })
+      .whereNotIn('id', swipedOffers.values) // Exclude offers that have already been swiped on
       .preload('tags') // Preload offer tags for detailed info
       .exec()
 
