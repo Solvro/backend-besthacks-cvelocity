@@ -6,8 +6,18 @@ export default class extends BaseSchema {
   async up() {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id').primary()
-      table.integer('job_seeker_id').unsigned().references('id').inTable('users').onDelete('CASCADE')
-      table.integer('company_profile_id').unsigned().references('id').inTable('company_profiles').onDelete('CASCADE')
+      table
+        .integer('job_seeker_id')
+        .unsigned()
+        .references('id')
+        .inTable('users')
+        .onDelete('CASCADE')
+      table
+        .integer('company_profile_id')
+        .unsigned()
+        .references('id')
+        .inTable('company_profiles')
+        .onDelete('CASCADE')
       table.timestamp('created_at', { useTz: true }).defaultTo(this.now())
       table.timestamp('updated_at', { useTz: true }).defaultTo(this.now())
     })

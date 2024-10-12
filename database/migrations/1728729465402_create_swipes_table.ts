@@ -8,7 +8,12 @@ export default class extends BaseSchema {
       table.increments('id').primary()
       table.boolean('is_positive').notNullable()
       table.boolean('is_from_company').defaultTo(false)
-      table.integer('job_seeker_id').unsigned().references('id').inTable('users').onDelete('CASCADE')
+      table
+        .integer('job_seeker_id')
+        .unsigned()
+        .references('id')
+        .inTable('users')
+        .onDelete('CASCADE')
       table.integer('company_id').unsigned().references('id').inTable('users').onDelete('CASCADE')
       table.timestamp('created_at', { useTz: true }).defaultTo(this.now())
       table.timestamp('updated_at', { useTz: true }).defaultTo(this.now())
