@@ -2,6 +2,7 @@ import router from '@adonisjs/core/services/router'
 import AutoSwagger from 'adonis-autoswagger'
 import swagger from '#config/swagger'
 import AuthController from "#controllers/auth_controller";
+import {middleware} from "#start/kernel";
 
 const UsersController = () => import('#controllers/users_controller')
 const CvsController = () => import('#controllers/cvs_controller')
@@ -24,9 +25,10 @@ router
     router.resource('company_profiles', CompanyProfileController).only(['index', 'store', 'show'])
     router.resource('messages', MessageController).only(['index', 'store', 'show'])
     router.resource('swipes', SwipesController).only(['index', 'store', 'show'])
-    router.post('/auth/token', new AuthController().generateToken)
-  })
+  }).use(middleware.auth({guards:['api']}))
   .prefix('/api/v1')
+
+router.post('/auth/token', new AuthController().generateToken).prefix('/api/v1')
 
 router.get('/swagger', async () => {
   return AutoSwagger.default.docs(router.toJSON(), swagger)
