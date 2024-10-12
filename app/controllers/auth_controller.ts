@@ -15,6 +15,7 @@ export default class AuthController {
       type: 'bearer',
       value: token.value!.release(),
       userId: user.id,
+      fullName: user.fullName,
       isCompany: user.isCompany,
     }
   }
