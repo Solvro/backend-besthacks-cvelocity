@@ -3,15 +3,15 @@ import { BaseModel, belongsTo, column, hasMany } from '@adonisjs/lucid/orm'
 import Message from '#models/message'
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import User from '#models/user'
-import CompanyProfile from '#models/company_profile'
+import Offer from '#models/offers/offer'
 
 export default class Chat extends BaseModel {
   @column({ isPrimary: true })
   @belongsTo(() => User)
   declare jobSeeker: BelongsTo<typeof User>
 
-  @belongsTo(() => CompanyProfile)
-  declare company: BelongsTo<typeof CompanyProfile>
+  @belongsTo(() => Offer)
+  declare offer: BelongsTo<typeof Offer>
 
   @hasMany(() => Message)
   declare messages: HasMany<typeof Message>

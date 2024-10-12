@@ -10,7 +10,6 @@ const OffersController = () => import('#controllers/offers_controller')
 const TagsController = () => import('#controllers/tags_controller')
 const SkillsController = () => import('#controllers/skills_controller')
 const ChatsController = () => import('#controllers/chats_controller')
-const CompanyProfileController = () => import('#controllers/company_profiles_controller')
 const MessageController = () => import('#controllers/messages_controller')
 const SwipesController = () => import('#controllers/swipes_controller')
 
@@ -33,7 +32,6 @@ router
     router.resource('tags', TagsController).only(['index', 'store', 'show'])
     router.resource('skills', SkillsController).only(['index', 'store', 'show'])
     router.resource('chats', ChatsController).only(['index', 'store', 'show'])
-    router.resource('company_profiles', CompanyProfileController).only(['index', 'store', 'show'])
     router.resource('messages', MessageController).only(['index', 'store', 'show'])
     router.resource('swipes', SwipesController).only(['index', 'store', 'show'])
 

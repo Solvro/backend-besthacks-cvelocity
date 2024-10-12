@@ -13,10 +13,10 @@ export default class extends BaseSchema {
         .inTable('users')
         .onDelete('CASCADE')
       table
-        .integer('company_profile_id')
+        .integer('offer_id')
         .unsigned()
         .references('id')
-        .inTable('company_profiles')
+        .inTable('offers')
         .onDelete('CASCADE')
       table.timestamp('created_at', { useTz: true }).defaultTo(this.now())
       table.timestamp('updated_at', { useTz: true }).defaultTo(this.now())

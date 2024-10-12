@@ -2,6 +2,7 @@ import { DateTime } from 'luxon'
 import { BaseModel, belongsTo, column } from '@adonisjs/lucid/orm'
 import User from '#models/user'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
+import Offer from '#models/offers/offer'
 
 export default class Swipe extends BaseModel {
   @column({ isPrimary: true })
@@ -16,8 +17,8 @@ export default class Swipe extends BaseModel {
   @belongsTo(() => User)
   declare jobSeeker: BelongsTo<typeof User>
 
-  @belongsTo(() => User)
-  declare company: BelongsTo<typeof User>
+  @belongsTo(() => Offer)
+  declare offer: BelongsTo<typeof Offer>
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

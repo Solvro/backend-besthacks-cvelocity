@@ -24,12 +24,7 @@ export default class extends BaseSchema {
         .notNullable()
       table.text('description').nullable()
       table.text('photo').nullable()
-      table
-        .integer('company_profile_id')
-        .unsigned()
-        .references('id')
-        .inTable('company_profiles')
-        .onDelete('CASCADE')
+      table.integer('user_id').unsigned().references('id').inTable('users').onDelete('CASCADE')
       table.timestamp('created_at', { useTz: true }).defaultTo(this.now())
       table.timestamp('updated_at', { useTz: true }).defaultTo(this.now())
     })

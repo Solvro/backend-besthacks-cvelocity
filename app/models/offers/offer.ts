@@ -3,7 +3,7 @@ import { BaseModel, belongsTo, column, manyToMany } from '@adonisjs/lucid/orm'
 import Tag from '#models/offers/tag'
 import type { BelongsTo, ManyToMany } from '@adonisjs/lucid/types/relations'
 import Skill from '#models/offers/skill'
-import CompanyProfile from '#models/company_profile'
+import User from '#models/user'
 
 export default class Offer extends BaseModel {
   @column({ isPrimary: true })
@@ -66,8 +66,8 @@ export default class Offer extends BaseModel {
   })
   declare skills: ManyToMany<typeof Skill>
 
-  @belongsTo(() => CompanyProfile)
-  declare companyProfile: BelongsTo<typeof CompanyProfile>
+  @belongsTo(() => User)
+  declare user: BelongsTo<typeof User>
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

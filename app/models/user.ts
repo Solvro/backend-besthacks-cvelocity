@@ -4,10 +4,10 @@ import { compose } from '@adonisjs/core/helpers'
 import { BaseModel, hasMany, column, hasOne } from '@adonisjs/lucid/orm'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import { DbAccessTokensProvider } from '@adonisjs/auth/access_tokens'
-import CompanyProfile from '#models/company_profile'
 import type { HasMany, HasOne } from '@adonisjs/lucid/types/relations'
 import Cv from '#models/offers/cv'
 import Swipe from '#models/swipe'
+import Offer from '#models/offers/offer'
 
 const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
   uids: ['email'],
@@ -30,11 +30,11 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @column()
   declare isCompany: boolean
 
-  @hasOne(() => CompanyProfile)
-  declare companyProfile: HasOne<typeof CompanyProfile>
-
   @hasOne(() => Cv)
   declare cv: HasOne<typeof Cv>
+
+  @hasMany(() => Offer)
+  declare offers: HasMany<typeof Offer>
 
   @hasMany(() => Swipe)
   declare swipes: HasMany<typeof Swipe>
