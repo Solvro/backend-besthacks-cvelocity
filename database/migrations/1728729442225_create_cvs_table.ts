@@ -6,6 +6,7 @@ export default class extends BaseSchema {
   async up() {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id').primary()
+      table.text('title').notNullable()
       table.text('phone_number').notNullable()
       table.json('experience').nullable()
       table.json('education').nullable()
