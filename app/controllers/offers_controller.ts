@@ -1,7 +1,7 @@
-import {HttpContext} from '@adonisjs/core/http'
+import { HttpContext } from '@adonisjs/core/http'
 import Offer from '#models/offers/offer'
 import Cv from '#models/offers/cv'
-import {distance, point} from '@turf/turf'
+import { distance, point } from '@turf/turf'
 
 export default class OffersController {
   async index({}: HttpContext) {
@@ -51,9 +51,12 @@ export default class OffersController {
 
       // Calculate the distance using Turf.js (in kilometers)
       const from = point([parseFloat(longitude), parseFloat(latitude)]) // User location
-      const to = point([parseFloat(offerCoordinates.longitude), parseFloat(offerCoordinates.latitude)]) // Offer location
+      const to = point([
+        parseFloat(offerCoordinates.longitude),
+        parseFloat(offerCoordinates.latitude),
+      ]) // Offer location
 
-      const dist = distance(from, to, {units: 'kilometers'})
+      const dist = distance(from, to, { units: 'kilometers' })
 
       // Return true if offer is within the range
       return dist <= cv.searchRange
