@@ -14,6 +14,8 @@ export default class AuthController {
     return {
       type: 'bearer',
       value: token.value!.release(),
+      userId: user.id,
+      isCompany: user.isCompany,
     }
   }
 
@@ -44,6 +46,8 @@ export default class AuthController {
     return {
       type: 'bearer',
       value: token.value!.release(),
+      userId: newUser.id,
+      isCompany: newUser.isCompany,
     }
   }
 }
