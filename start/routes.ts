@@ -26,6 +26,7 @@ router.post('/auth/register', new AuthController().register).prefix('/api/v1')
 
 router
   .group(() => {
+    router.get('/offers/explore', [OffersController, 'explore'])
     router.resource('users', UsersController).only(['index', 'store', 'show'])
     router.resource('cvs', CvsController).only(['index', 'store', 'show'])
     router.resource('offers', OffersController).only(['index', 'store', 'show'])
@@ -34,8 +35,6 @@ router
     router.resource('chats', ChatsController).only(['index', 'store', 'show'])
     router.resource('messages', MessageController).only(['index', 'store', 'show'])
     router.resource('swipes', SwipesController).only(['index', 'store', 'show'])
-
-    router.get('/offers/explore', [OffersController, 'explore'])
   })
   .use(middleware.auth({ guards: ['api'] }))
   .prefix('/api/v1')
