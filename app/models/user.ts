@@ -1,11 +1,11 @@
 import { DateTime } from 'luxon'
 import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
-import { BaseModel, belongsTo, column, hasOne } from '@adonisjs/lucid/orm'
+import { BaseModel, hasMany, column, hasOne } from '@adonisjs/lucid/orm'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import { DbAccessTokensProvider } from '@adonisjs/auth/access_tokens'
 import CompanyProfile from '#models/company_profile'
-import type { BelongsTo, HasOne } from '@adonisjs/lucid/types/relations'
+import type { HasMany, HasOne } from '@adonisjs/lucid/types/relations'
 import Cv from '#models/offers/cv'
 import Swipe from '#models/swipe'
 
@@ -36,8 +36,8 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @hasOne(() => Cv)
   declare cv: HasOne<typeof Cv>
 
-  @belongsTo(() => Swipe)
-  declare swipes: BelongsTo<typeof Swipe>
+  @hasMany(() => Swipe)
+  declare swipes: HasMany<typeof Swipe>
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

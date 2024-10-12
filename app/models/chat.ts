@@ -1,17 +1,17 @@
 import { DateTime } from 'luxon'
-import { BaseModel, column, hasMany, hasOne } from '@adonisjs/lucid/orm'
+import { BaseModel, belongsTo, column, hasMany } from '@adonisjs/lucid/orm'
 import Message from '#models/message'
-import type { HasMany, HasOne } from '@adonisjs/lucid/types/relations'
+import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import User from '#models/user'
 import CompanyProfile from '#models/company_profile'
 
 export default class Chat extends BaseModel {
   @column({ isPrimary: true })
-  @hasOne(() => User)
-  declare jobSeeker: HasOne<typeof User>
+  @belongsTo(() => User)
+  declare jobSeeker: BelongsTo<typeof User>
 
-  @hasOne(() => CompanyProfile)
-  declare company: HasOne<typeof CompanyProfile>
+  @belongsTo(() => CompanyProfile)
+  declare company: BelongsTo<typeof CompanyProfile>
 
   @hasMany(() => Message)
   declare messages: HasMany<typeof Message>

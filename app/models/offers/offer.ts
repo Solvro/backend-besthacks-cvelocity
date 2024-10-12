@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon'
-import { BaseModel, belongsTo, column, hasMany } from '@adonisjs/lucid/orm'
+import { BaseModel, belongsTo, column, manyToMany } from '@adonisjs/lucid/orm'
 import Tag from '#models/offers/tag'
-import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
+import type { BelongsTo, ManyToMany } from '@adonisjs/lucid/types/relations'
 import Skill from '#models/offers/skill'
 import CompanyProfile from '#models/company_profile'
 
@@ -53,16 +53,21 @@ export default class Offer extends BaseModel {
   @column()
   declare description: string
 
-  //TODO: photo
+  @column()
+  declare photo: string
 
-  @hasMany(() => Tag)
-  declare tags: HasMany<typeof Tag>
+  @manyToMany(() => Tag, {
+    pivotTable: 'offer_tags',
+  })
+  declare tags: ManyToMany<typeof Tag>
 
-  @hasMany(() => Skill)
-  declare skills: HasMany<typeof Skill>
+  @manyToMany(() => Skill, {
+    pivotTable: 'offer_skills',
+  })
+  declare skills: ManyToMany<typeof Skill>
 
   @belongsTo(() => CompanyProfile)
-  declare user: BelongsTo<typeof CompanyProfile>
+  declare companyProfile: BelongsTo<typeof CompanyProfile>
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

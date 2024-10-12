@@ -5,10 +5,13 @@ export default class extends BaseSchema {
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-      table.increments('id')
-
-      table.timestamp('created_at')
-      table.timestamp('updated_at')
+      table.increments('id').primary()
+      table.boolean('is_positive').notNullable()
+      table.boolean('is_from_company').defaultTo(false)
+      table.integer('job_seeker_id').unsigned().references('id').inTable('users').onDelete('CASCADE')
+      table.integer('company_id').unsigned().references('id').inTable('users').onDelete('CASCADE')
+      table.timestamp('created_at', { useTz: true }).defaultTo(this.now())
+      table.timestamp('updated_at', { useTz: true }).defaultTo(this.now())
     })
   }
 

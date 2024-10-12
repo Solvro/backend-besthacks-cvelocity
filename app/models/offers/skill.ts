@@ -1,18 +1,22 @@
 import { DateTime } from 'luxon'
-import { BaseModel, belongsTo, column } from '@adonisjs/lucid/orm'
+import { BaseModel, column, manyToMany } from '@adonisjs/lucid/orm'
 import Cv from '#models/offers/cv'
-import type { BelongsTo } from '@adonisjs/lucid/types/relations'
+import type { ManyToMany } from '@adonisjs/lucid/types/relations'
 import Offer from '#models/offers/offer'
 
 export default class Skill extends BaseModel {
   @column({ isPrimary: true })
   declare skill: string
 
-  @belongsTo(() => Cv)
-  declare cv: BelongsTo<typeof Cv>
+  @manyToMany(() => Cv, {
+    pivotTable: 'cv_skills',
+  })
+  declare cv: ManyToMany<typeof Cv>
 
-  @belongsTo(() => Offer)
-  declare offer: BelongsTo<typeof Offer>
+  @manyToMany(() => Offer, {
+    pivotTable: 'offer_skills',
+  })
+  declare offer: ManyToMany<typeof Offer>
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

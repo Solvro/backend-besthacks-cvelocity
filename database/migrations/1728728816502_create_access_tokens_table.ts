@@ -14,9 +14,9 @@ export default class extends BaseSchema {
         .inTable('users')
         .onDelete('CASCADE')
 
-      table.string('type').notNullable()
-      table.string('name').nullable()
-      table.string('hash').notNullable()
+      table.text('type').notNullable()
+      table.text('name').nullable()
+      table.text('hash').notNullable()
       table.text('abilities').notNullable()
       table.timestamp('created_at')
       table.timestamp('updated_at')
