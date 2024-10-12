@@ -29,19 +29,19 @@ export default class OffersController {
     }
 
     // Find the user's CV (assuming each user has one CV)
-    const cv = await Cv.query()
-      .where('user_id', user.id)
-      .preload('tags') // Preload tags associated with the user's CV
-      .firstOrFail()
-
-    // Extract the tags associated with the user's CV
-    const cvTags = cv.tags.map((tag) => tag.tag)
-
-     // Fetch swipes by the user (job seeker) to exclude already swiped offers
-    const swipedOffers = await Swipe.query()
-      .where('job_seeker_id', user.id)
-      .select('offer_id') // Select the 'offer_id' column
-      .then((swipes) => swipes.map((swipe) => swipe.offer)) // Map to extract offer_ids
+    // const cv = await Cv.query()
+    //   .where('user_id', user.id)
+    //   .preload('tags') // Preload tags associated with the user's CV
+    //   .firstOrFail()
+    //
+    // // Extract the tags associated with the user's CV
+    // const cvTags = cv.tags.map((tag) => tag.tag)
+    //
+    //  // Fetch swipes by the user (job seeker) to exclude already swiped offers
+    // const swipedOffers = await Swipe.query()
+    //   .where('job_seeker_id', user.id)
+    //   .select('offer_id') // Select the 'offer_id' column
+    //   .then((swipes) => swipes.map((swipe) => swipe.offer)) // Map to extract offer_ids
 
     // Fetch all offers and preload associated tags, excluding already swiped offers
     const offers = await Offer.query()
