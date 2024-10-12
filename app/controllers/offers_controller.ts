@@ -13,4 +13,6 @@ export default class OffersController {
   async store({ request }: HttpContext) {
     return await Offer.create(request.body())
   }
+
+  async explore({}: HttpContext) {}
 }
