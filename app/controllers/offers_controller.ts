@@ -46,7 +46,7 @@ export default class OffersController {
     // Fetch all offers and preload associated tags, excluding already swiped offers
     const offers = await Offer.query()
       .whereHas('tags', (query) => {
-        query.whereIn('tags.id', cvTags) // Match offers based on CV tags
+        query.whereIn('tags.tag', cvTags) // Match offers based on CV tags
       })
       .whereNotIn('id', swipedOffers.values) // Exclude offers that have already been swiped on
       .preload('tags') // Preload offer tags for detailed info
