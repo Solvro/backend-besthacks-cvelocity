@@ -18,15 +18,16 @@ export default class OffersController {
   }
 
   async explore({ request, auth }: HttpContext) {
-    const user = auth.user!
-
-    // Get latitude, longitude, and range from request params
-    const { latitude, longitude } = request.only(['latitude', 'longitude'])
-
-    // Ensure that all necessary params are provided
-    if (!latitude || !longitude) {
-      return { error: 'Latitude and longitude are required' }
-    }
+    return {"message" : "dupa"}
+    // const user = auth.user!
+    //
+    // // Get latitude, longitude, and range from request params
+    // const { latitude, longitude } = request.only(['latitude', 'longitude'])
+    //
+    // // Ensure that all necessary params are provided
+    // if (!latitude || !longitude) {
+    //   return { error: 'Latitude and longitude are required' }
+    // }
 
     // Find the user's CV (assuming each user has one CV)
     // const cv = await Cv.query()
@@ -54,21 +55,21 @@ export default class OffersController {
       // .exec()
 
     // Filter offers based on proximity using Turf.js
-    return offers.filter((offer) => {
-      // Offer coordinates (longitude, latitude)
-      const offerCoordinates = offer.coordinates
-
-      // Calculate the distance using Turf.js (in kilometers)
-      const from = point([parseFloat(longitude), parseFloat(latitude)]) // User location
-      const to = point([
-        parseFloat(offerCoordinates.longitude),
-        parseFloat(offerCoordinates.latitude),
-      ]) // Offer location
-
-      const dist = distance(from, to, { units: 'kilometers' })
-
-      // Return true if offer is within the range
-      return dist <= cv.searchRange
-    })
+    // return offers.filter((offer) => {
+    //   // Offer coordinates (longitude, latitude)
+    //   const offerCoordinates = offer.coordinates
+    //
+    //   // Calculate the distance using Turf.js (in kilometers)
+    //   const from = point([parseFloat(longitude), parseFloat(latitude)]) // User location
+    //   const to = point([
+    //     parseFloat(offerCoordinates.longitude),
+    //     parseFloat(offerCoordinates.latitude),
+    //   ]) // Offer location
+    //
+    //   const dist = distance(from, to, { units: 'kilometers' })
+    //
+    //   // Return true if offer is within the range
+    //   return dist <= cv.searchRange
+    // })
   }
 }
