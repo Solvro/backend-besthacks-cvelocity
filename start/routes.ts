@@ -27,6 +27,7 @@ router.post('/auth/register', new AuthController().register).prefix('/api/v1')
 router
   .group(() => {
     router.get('/offers/explore', [OffersController, 'explore'])
+    router.get('/chats/:id/messages', [ChatsController, 'allMessages'])
     router.resource('users', UsersController).only(['index', 'store', 'show'])
     router.resource('cvs', CvsController).only(['index', 'store', 'show'])
     router.resource('offers', OffersController).only(['index', 'store', 'show'])

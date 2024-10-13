@@ -1,7 +1,7 @@
 import { HttpContext } from '@adonisjs/core/http'
 import Offer from '#models/offers/offer'
 import Cv from '#models/offers/cv'
-import {distance, point} from "@turf/turf";
+import { distance, point } from '@turf/turf'
 
 export default class OffersController {
   async index({}: HttpContext) {
