@@ -7,6 +7,8 @@ import Offer from '#models/offers/offer'
 
 export default class Chat extends BaseModel {
   @column({ isPrimary: true })
+  declare id: number
+
   @belongsTo(() => User)
   declare jobSeeker: BelongsTo<typeof User>
 
