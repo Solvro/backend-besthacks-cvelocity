@@ -1,6 +1,6 @@
 import { HttpContext } from '@adonisjs/core/http'
 import Chat from '#models/chat'
-import Message from "#models/message";
+import Message from '#models/message'
 
 export default class ChatsController {
   async index({}: HttpContext) {
@@ -24,6 +24,6 @@ export default class ChatsController {
       return response.status(404).json({ message: 'Chat not found' })
     }
 
-    return  await Message.findBy('chat_id', chatId)
+    return await Message.findBy('chat_id', chatId)
   }
 }

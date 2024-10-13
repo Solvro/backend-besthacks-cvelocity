@@ -6,6 +6,9 @@ import Offer from '#models/offers/offer'
 
 export default class Skill extends BaseModel {
   @column({ isPrimary: true })
+  declare id: number
+
+  @column()
   declare skill: string
 
   @manyToMany(() => Cv, {

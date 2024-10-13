@@ -7,7 +7,7 @@ export default class extends BaseSchema {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id').primary()
       table.integer('cv_id').unsigned().references('id').inTable('cvs').onDelete('CASCADE')
-      table.text('skill').unsigned().references('skill').inTable('skills').onDelete('CASCADE')
+      table.integer('skill').unsigned().references('id').inTable('skills').onDelete('CASCADE')
       table.timestamp('created_at', { useTz: true }).defaultTo(this.now())
       table.timestamp('updated_at', { useTz: true }).defaultTo(this.now())
     })
