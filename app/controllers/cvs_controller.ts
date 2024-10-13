@@ -21,9 +21,10 @@ export default class CvsController {
 
     const cv = new Cv()
     cv.fill(data)
-    cv.related('user').query().update({
-      id: user.id,
+    user.related('cv').query().update({
+      user: user.id,
     })
+    console.log("DUPA")
     await cv.save()
   }
 
