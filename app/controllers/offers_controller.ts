@@ -26,7 +26,7 @@ export default class OffersController {
     }
 
     const cv = await Cv.query().where('user_id', user.id).preload('tags').firstOrFail()
-    const cvTags: string[] = cv.tags.map(tag => tag.tag)
+    const cvTags = cv.tags.values().map((tag) => tag.tag).toArray()
     return cvTags
 
   }
