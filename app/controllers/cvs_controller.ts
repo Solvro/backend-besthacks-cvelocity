@@ -11,9 +11,20 @@ export default class CvsController {
   }
 
   async store({ auth,  request }: HttpContext) {
-    const cv =  await Cv.create(request.body())
-    cv.user.id = auth.user!.id
-    await cv.user.save()
+    const user = auth.user
+
+    if (!user) {
+      throw new Error('User not authenticated')
+    }
+
+    const data = request.only(['title', 'phoneNumber', 'experience', 'education', 'description', 'isRemote', 'searchRange'])
+
+    const cv = new Cv()
+    cv.fill(data)
+    cv.related('user').query().update({
+      id: user.id,
+    })
+    await cv.save()
   }
 
   async update({ params, request, response }: HttpContext) {
