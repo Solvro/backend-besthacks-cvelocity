@@ -56,7 +56,7 @@ export default class Cv extends BaseModel {
 
   @computed()
   get fullName(): string {
-    return this.user.fullName ? this.user.fullName : ''
+    return this.user?.fullName ? this.user.fullName : ''
   }
 
   @column.dateTime({ autoCreate: true })
