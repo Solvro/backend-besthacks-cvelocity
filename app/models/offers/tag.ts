@@ -6,9 +6,6 @@ import Offer from '#models/offers/offer'
 
 export default class Tag extends BaseModel {
   @column({ isPrimary: true })
-  declare id: number
-
-  @column()
   declare tag: string
 
   @manyToMany(() => Cv, {
