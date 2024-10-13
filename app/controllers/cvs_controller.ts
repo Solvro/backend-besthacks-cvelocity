@@ -12,8 +12,7 @@ export default class CvsController {
 
   async store({ auth,  request }: HttpContext) {
     const cv =  await Cv.create(request.body())
-    await auth.user!.merge({"cv_id": cv.id})
-    await auth.user!.save()
+    cv.user.id = auth.user!.id
   }
 
   async update({ params, request, response }: HttpContext) {
