@@ -30,7 +30,7 @@ router
     router.get('/chats/:id/messages', [ChatsController, 'allMessages'])
     router.get('/users/:id/cv', [UsersController, 'getCv'])
     router.resource('users', UsersController).only(['index', 'store', 'show'])
-    router.resource('cvs', CvsController).only(['index', 'store', 'show'])
+    router.resource('cvs', CvsController).only(['index', 'store', 'show', 'update'])
     router.resource('offers', OffersController).only(['index', 'store', 'show'])
     router.resource('tags', TagsController).only(['index', 'store', 'show'])
     router.resource('skills', SkillsController).only(['index', 'store', 'show'])

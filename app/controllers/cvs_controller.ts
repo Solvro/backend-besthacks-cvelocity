@@ -13,4 +13,45 @@ export default class CvsController {
   async store({ request }: HttpContext) {
     return await Cv.create(request.body())
   }
+
+  async update({ params, request, response }: HttpContext) {
+    // Get the CV ID from the route parameters
+    const cvId = params.id
+
+    // Fetch the existing CV
+    const cv = await Cv.findOrFail(cvId)
+
+    // Capture the data from the request body
+    const data = request.only([
+      'title',
+      'phoneNumber',
+      'experience',
+      'education',
+      'description',
+      'photo',
+      'isRemote',
+      'searchRange',
+    ])
+
+    // Update CV's basic fields
+    cv.merge(data)
+
+    // Handle the Many-to-Many relationships for `tags` and `skills`
+    const tagIds = request.input('tagIds', []) // Assuming the front-end sends an array of tag IDs
+    const skillIds = request.input('skillIds', []) // Assuming the front-end sends an array of skill IDs
+
+    if (tagIds.length > 0) {
+      await cv.related('tags').sync(tagIds) // Sync the tags with the CV
+    }
+
+    if (skillIds.length > 0) {
+      await cv.related('skills').sync(skillIds) // Sync the skills with the CV
+    }
+
+    // Save the updated CV
+    await cv.save()
+
+    // Return the updated CV
+    return response.json(cv)
+  }
 }

@@ -1,6 +1,6 @@
 import { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
-import Cv from "#models/offers/cv";
+import Cv from '#models/offers/cv'
 
 export default class UsersController {
   async index({}: HttpContext) {
