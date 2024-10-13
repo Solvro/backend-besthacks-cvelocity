@@ -25,6 +25,9 @@ export default class OffersController {
       return { error: 'Latitude and longitude are required' }
     }
 
-    return await Cv.query().where('user_id', user.id).preload('tags').firstOrFail()
+    const cv = await Cv.query().where('user_id', user.id).preload('tags').firstOrFail()
+    const cvTags = cv.tags.map((tag) => tag.tag)
+    return cvTags
+
   }
 }
