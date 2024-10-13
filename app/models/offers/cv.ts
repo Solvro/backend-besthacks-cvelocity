@@ -20,7 +20,9 @@ export default class Cv extends BaseModel {
   })
   declare tags: ManyToMany<typeof Tag>
 
-  @manyToMany(() => Skill)
+  @manyToMany(() => Skill, {
+    pivotTable: 'cv_skills',
+  })
   declare skills: ManyToMany<typeof Skill>
 
   @column()
