@@ -27,6 +27,8 @@ export default class OffersController {
     }
 
     const cv = await Cv.query().where('user_id', user.id).firstOrFail()
+    const cvTags = cv.tags.map((tag) => tag.tag)
+    console.error(cvTags)
     const offers = await Offer.all()
 
     return offers.filter((offer) => {
