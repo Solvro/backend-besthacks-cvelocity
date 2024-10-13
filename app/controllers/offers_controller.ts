@@ -1,5 +1,6 @@
 import { HttpContext } from '@adonisjs/core/http'
 import Offer from '#models/offers/offer'
+import db from '@adonisjs/lucid/services/db'
 import Cv from '#models/offers/cv'
 
 export default class OffersController {
@@ -25,9 +26,17 @@ export default class OffersController {
       return { error: 'Latitude and longitude are required' }
     }
 
-    const cv = await Cv.query().where('user_id', user.id).preload('tags').firstOrFail()
-    const cvTags = cv.tags.values().map((tag) => tag.tag).toArray()
-    return cvTags
+    const cv = await Cv.findByOrFail('user_id', user.id)
+    const cvTags = await db.rawQuery(
+      `
+         SELECT tag_id FROM cv_tags WHERE cv_id = ?
+        `,
+      [cv.id]
+    )
 
+    // @ts-ignore
+    const tagIds = cvTags.rows.map((row) => row.tag_id)
+
+    return tagIds
   }
 }
