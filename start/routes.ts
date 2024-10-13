@@ -28,6 +28,7 @@ router
   .group(() => {
     router.get('/offers/explore', [OffersController, 'explore'])
     router.get('/chats/:id/messages', [ChatsController, 'allMessages'])
+    router.get('/users/:id/cv', [UsersController, 'getCv'])
     router.resource('users', UsersController).only(['index', 'store', 'show'])
     router.resource('cvs', CvsController).only(['index', 'store', 'show'])
     router.resource('offers', OffersController).only(['index', 'store', 'show'])
